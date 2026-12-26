@@ -8,11 +8,11 @@
 
 | Release Details | Information |
 | :--- | :--- |
-| **App Version** | `v3.0` (`versionCode: 3`) |
+| **App Version** | `v3.1` (`versionCode: 4`) |
 | **Package ID** | `com.alamin.nirapodjatra` |
-| **File Size** | `2.79 MB` (Signed Release APK) |
+| **File Size** | `2.66 MB` (Signed Release APK) |
 | **Compatibility** | Android 7.0+ (API 24+) |
-| **Direct Download (1-Click)** | [Download Nirapod-Jatra.apk (v3.0)](https://github.com/alaminhossainbhabli/nirapod-jatra-privacy/releases/download/v3.0/Nirapod-Jatra.apk) |
+| **Direct Download (1-Click)** | [Download Nirapod-Jatra.apk (v3.1)](https://github.com/alaminhossainbhabli/nirapod-jatra-privacy/releases/download/v3.0/Nirapod-Jatra.apk) |
 | **Mirror Download (Drive)** | [Download via Google Drive (v3.1)](https://drive.google.com/file/d/1FDkUn1O93cTg6F8Kgu9dlTjuVhh3YKWG/view?usp=drivesdk) |
 | **Download Portal** | [Official Download Website](https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html) |
 | **Video Guide (Bangla)** | [Watch Complete App Tutorial](https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html) |
