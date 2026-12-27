@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/sitemap.xml
