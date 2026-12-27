@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy &amp; Terms of Use - Nirapod Jatra</title>
+  <meta name="google-site-verification" content="Goxk9NZyFwa8eM_mIzVNIt4QbP9lvauFGKtZnBAw6Rs" />
+  <title>Privacy Policy &amp; Terms of Use — Nirapod Jatra (নিরাপদ যাত্রা)</title>
+  <meta name="description" content="Official Privacy Policy &amp; Terms of Use for Nirapod Jatra (নিরাপদ যাত্রা) — 100% free, ad-free Android personal safety timer and family emergency alert app." />
+  <link rel="canonical" href="https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/" />
+  <meta property="og:title" content="Privacy Policy &amp; Terms — Nirapod Jatra (নিরাপদ যাত্রা)" />
+  <meta property="og:description" content="Privacy-first personal safety timer for Android. No ads, no trackers, encrypted local storage, and strict security rules." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -57,7 +64,8 @@
     <strong>Effective Date:</strong> November 23, 2026 | <strong>Last Updated:</strong> December 27, 2026<br />
     <strong>Application Name:</strong> Nirapod Jatra (নিরাপদ যাত্রা) | <strong>Package ID:</strong> <code>com.alamin.nirapodjatra</code><br />
     <strong>Current Version:</strong> v3.1 (<code>versionCode: 4</code>) | <strong>Platform:</strong> Android 7.0+ (API 24–36)<br />
-    <strong>Developer:</strong> Al Amin Hossain | <strong>Contact Email:</strong> <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a>
+    <strong>Developer:</strong> Al Amin Hossain | <strong>Contact Email:</strong> <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a><br />
+    <strong>Official Download Page:</strong> <a href="https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html">Download Nirapod Jatra (APK)</a>
   </p>
 
   <div class="box">
@@ -98,7 +106,14 @@
         <td>Yes (auto-generated)</td>
         <td>Google Firebase (processor)</td>
         <td>Yes (HTTPS/TLS)</td>
-        <td>Session authentication &amp; 5-attempt device block enforcement</td>
+        <td>Session authentication &amp; security rule enforcement</td>
+      </tr>
+      <tr>
+        <td>Hashed Device ID (Salted SHA-256 of <code>ANDROID_ID</code>)</td>
+        <td>Only if device is blocked (5 invalid attempts)</td>
+        <td>Google Firebase (processor)</td>
+        <td>Yes (One-way SHA-256 hash &amp; HTTPS/TLS)</td>
+        <td>Strictly for anti-abuse / brute-force device block enforcement; never used for tracking, ads, or Pair Code generation</td>
       </tr>
       <tr>
         <td>8-Digit Pair Code</td>
@@ -176,25 +191,27 @@
         <td>Optional setting so aggressive battery savers do not delay critical safety alerts.</td>
       </tr>
       <tr>
-        <td><code>INTERNET</code></td>
-        <td>Syncs encrypted safety status with Cloud Firestore and checks for app updates.</td>
+        <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+        <td>Syncs encrypted safety status with Cloud Firestore, checks for app updates, and detects active VPN connections on-device for security enforcement.</td>
       </tr>
     </tbody>
   </table>
 
   <h2>4. User Consent, Privacy Controls &amp; Alert Behavior</h2>
   <ul>
+    <li><strong>Country &amp; Language Selection:</strong> Users choose their country and preferred app language during setup (Bangladesh: Bengali or English; India: Hindi, Tamil, Telugu, Urdu, or English; plus Chinese and global options).</li>
     <li><strong>Explicit Guardian Approval:</strong> Entering a valid Pair Code first checks code validity, collects the requester's relationship label via a 2-step confirmation popup, and sends a watch request only. The traveler must tap <strong>Allow</strong> before any location or status is visible, and can <strong>Reject</strong> or permanently <strong>Block</strong> any requester (3 rejections trigger automatic blocking).</li>
     <li><strong>Distinct Alert Types:</strong> When a traveler's battery drops to &le;5% during an active trip, linked guardians receive a distinct low-battery notification and SMS with relation and location, and the alert sound plays <strong>once</strong>. When a safety timer expires without check-in, an emergency alert and SMS are sent and the alarm loops continuously until stopped.</li>
-    <li><strong>Brute-Force Protection:</strong> 5 consecutive invalid Pair Code attempts automatically block the device to prevent guessing. Unblocking requires manual Admin review via <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a>.</li>
+    <li><strong>Brute-Force Protection:</strong> 5 consecutive invalid Pair Code attempts automatically block the device using its anonymous UID and a one-way salted <code>SHA-256(ANDROID_ID)</code> hash to prevent bypassing blocks via reinstall or data clear. Unblocking requires manual Admin review via <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a>.</li>
     <li><strong>On-Device Privacy:</strong> Pair Codes and emergency SMS numbers are masked on-screen (<code>********</code>). Revealing sensitive saved values requires device biometric/PIN/pattern authentication, while urgent safety actions (<strong>Stop Alarm</strong>, <strong>Hide Pair Code</strong>, and <strong>Clear</strong> SMS) work immediately without requiring a device unlock.</li>
   </ul>
 
   <h2>5. Security Measures &amp; Data Retention</h2>
   <ul>
-    <li><strong>In Transit:</strong> All cloud communications strictly require HTTPS/TLS (<code>usesCleartextTraffic="false"</code>).</li>
+    <li><strong>In Transit:</strong> All cloud communications strictly require HTTPS/TLS with system-trusted certificates only (<code>usesCleartextTraffic="false"</code> and <code>network_security_config.xml</code>), blocking proxy interception.</li>
+    <li><strong>VPN Blocking:</strong> For network integrity and abuse prevention, the App checks on-device whether a VPN tunnel is active and prompts users to disable VPN before use. No browsing history or external traffic data is collected.</li>
     <li><strong>At Rest:</strong> Sensitive local preferences are encrypted using Android <strong>AES-256 EncryptedSharedPreferences</strong> with cloud/USB backup disabled (<code>allowBackup="false"</code>).</li>
-    <li><strong>App Integrity:</strong> The App performs on-device root detection, debugger detection, and cryptographic signature verification to block tampered builds.</li>
+    <li><strong>App Integrity:</strong> The App performs on-device root detection, debugger detection, R8/ProGuard code obfuscation, and cryptographic signature verification to block tampered or cloned builds.</li>
     <li><strong>Retention:</strong> Local data stays on your device only until cleared or uninstalled. Cloud trip documents retain only the latest status, relationship label for the active request, battery level, and coordinates required for active safety functionality.</li>
   </ul>
 
@@ -220,7 +237,8 @@
   <p>We may update this Privacy Policy &amp; Terms from time to time. Any changes will be posted on this page with a revised "Last Updated" date. For support, privacy inquiries, or unblock requests, contact:</p>
   <p>
     <strong>Al Amin Hossain</strong><br />
-    Email: <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a>
+    Email: <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a><br />
+    Official Website &amp; Download: <a href="https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html">https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html</a>
   </p>
 </body>
 </html>
