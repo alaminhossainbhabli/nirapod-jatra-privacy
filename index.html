@@ -54,8 +54,9 @@
 <body>
   <h1>Privacy Policy &amp; Terms of Use — Nirapod Jatra</h1>
   <p class="meta">
-    <strong>Effective Date:</strong> November 23, 2026 | <strong>Last Updated:</strong> December 26, 2026<br />
-    <strong>Application Name:</strong> Nirapod Jatra | <strong>Platform:</strong> Android (7.0+)<br />
+    <strong>Effective Date:</strong> November 23, 2026 | <strong>Last Updated:</strong> December 27, 2026<br />
+    <strong>Application Name:</strong> Nirapod Jatra (নিরাপদ যাত্রা) | <strong>Package ID:</strong> <code>com.alamin.nirapodjatra</code><br />
+    <strong>Current Version:</strong> v3.1 (<code>versionCode: 4</code>) | <strong>Platform:</strong> Android 7.0+ (API 24–36)<br />
     <strong>Developer:</strong> Al Amin Hossain | <strong>Contact Email:</strong> <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a>
   </p>
 
@@ -69,7 +70,7 @@
   <div class="box">
     <ul>
       <li><strong>Background Location Disclosure:</strong> Nirapod Jatra collects location data to enable live safety tracking and emergency SOS alerts <em>only</em> while a safety journey is active, even when the app is closed or not in use (screen locked or in background). Location data is never collected in the background when no journey is active, and is never used for advertising.</li>
-      <li><strong>Emergency SMS Disclosure:</strong> In supported countries (Bangladesh, India, Pakistan, China), the App uses the <code>SEND_SMS</code> permission strictly on-device to send an emergency SMS with your Google Maps link to the family mobile number you explicitly saved, only if your safety timer expires without check-in or your battery drops to &le;5%.</li>
+      <li><strong>Emergency SMS Disclosure:</strong> In supported countries (Bangladesh, India, Pakistan, China), the App uses the <code>SEND_SMS</code> permission strictly on-device to send an emergency SMS (multipart Unicode format so longer messages are delivered reliably) with your Google Maps link and selected relationship label to the family mobile number you explicitly saved, only if your safety timer expires without check-in or your battery drops to &le;5%.</li>
     </ul>
   </div>
 
@@ -90,7 +91,7 @@
         <td>Yes (during active trip / SOS)</td>
         <td>Only your approved guardian &amp; optional saved SMS contact</td>
         <td>Yes (HTTPS/TLS)</td>
-        <td>Live safety updates &amp; emergency SOS coordinates</td>
+        <td>Live safety updates, low-battery alerts &amp; emergency SOS coordinates</td>
       </tr>
       <tr>
         <td>Anonymous User ID (Firebase UID)</td>
@@ -107,18 +108,25 @@
         <td>Linking traveler and guardian devices</td>
       </tr>
       <tr>
+        <td>Relationship Label (e.g., Father, Mother, Custom)</td>
+        <td>Yes (user-selected during setup / watch request)</td>
+        <td>Only with your linked guardian (on watch request &amp; alerts)</td>
+        <td>Yes (AES-256 locally &amp; HTTPS)</td>
+        <td>Identifies the requester and personalizes 7-language alerts &amp; SMS</td>
+      </tr>
+      <tr>
         <td>Emergency SMS Phone Number</td>
         <td>Optional (user-entered)</td>
         <td>Never uploaded to servers; stays on-device</td>
         <td>Yes (AES-256 local storage)</td>
-        <td>Offline emergency SMS fallback</td>
+        <td>Offline emergency &amp; low-battery SMS fallback</td>
       </tr>
       <tr>
         <td>Device Battery Percentage</td>
         <td>Yes (during active trip)</td>
         <td>Only your approved guardian</td>
         <td>Yes (HTTPS/TLS)</td>
-        <td>Automatic low-battery (&le;5%) emergency alert</td>
+        <td>Automatic low-battery (&le;5%) notification &amp; single-chime alert</td>
       </tr>
       <tr>
         <td>Name, Email, Contacts, Photos, Advertising ID</td>
@@ -149,11 +157,11 @@
       </tr>
       <tr>
         <td><code>SEND_SMS</code></td>
-        <td>Sends offline emergency SMS alerts with a Google Maps location link to the user's saved emergency number.</td>
+        <td>Sends offline multipart emergency and low-battery SMS alerts with a Google Maps location link to the user's saved emergency number.</td>
       </tr>
       <tr>
         <td><code>POST_NOTIFICATIONS</code></td>
-        <td>Displays ongoing journey timers, guardian connection/disconnection alerts, and emergency alarms.</td>
+        <td>Displays ongoing journey timers, guardian connection/disconnection notices, distinct low-battery alerts (single chime), and missed check-in emergency alarms (looping).</td>
       </tr>
       <tr>
         <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_LOCATION</code></td>
@@ -174,11 +182,12 @@
     </tbody>
   </table>
 
-  <h2>4. User Consent, Privacy Controls &amp; Anti-Abuse</h2>
+  <h2>4. User Consent, Privacy Controls &amp; Alert Behavior</h2>
   <ul>
-    <li><strong>Explicit Guardian Approval:</strong> Entering a Pair Code sends a watch request only. The traveler must tap <strong>Allow</strong> before any location or status is visible, and can <strong>Reject</strong> or permanently <strong>Block</strong> any requester (3 rejections trigger automatic blocking).</li>
+    <li><strong>Explicit Guardian Approval:</strong> Entering a valid Pair Code first checks code validity, collects the requester's relationship label via a 2-step confirmation popup, and sends a watch request only. The traveler must tap <strong>Allow</strong> before any location or status is visible, and can <strong>Reject</strong> or permanently <strong>Block</strong> any requester (3 rejections trigger automatic blocking).</li>
+    <li><strong>Distinct Alert Types:</strong> When a traveler's battery drops to &le;5% during an active trip, linked guardians receive a distinct low-battery notification and SMS with relation and location, and the alert sound plays <strong>once</strong>. When a safety timer expires without check-in, an emergency alert and SMS are sent and the alarm loops continuously until stopped.</li>
     <li><strong>Brute-Force Protection:</strong> 5 consecutive invalid Pair Code attempts automatically block the device to prevent guessing. Unblocking requires manual Admin review via <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a>.</li>
-    <li><strong>On-Device Privacy:</strong> Pair Codes and emergency SMS numbers are masked on-screen (<code>********</code>) and protected by device biometric/PIN/pattern authentication.</li>
+    <li><strong>On-Device Privacy:</strong> Pair Codes and emergency SMS numbers are masked on-screen (<code>********</code>). Revealing sensitive saved values requires device biometric/PIN/pattern authentication, while urgent safety actions (<strong>Stop Alarm</strong>, <strong>Hide Pair Code</strong>, and <strong>Clear</strong> SMS) work immediately without requiring a device unlock.</li>
   </ul>
 
   <h2>5. Security Measures &amp; Data Retention</h2>
@@ -186,7 +195,7 @@
     <li><strong>In Transit:</strong> All cloud communications strictly require HTTPS/TLS (<code>usesCleartextTraffic="false"</code>).</li>
     <li><strong>At Rest:</strong> Sensitive local preferences are encrypted using Android <strong>AES-256 EncryptedSharedPreferences</strong> with cloud/USB backup disabled (<code>allowBackup="false"</code>).</li>
     <li><strong>App Integrity:</strong> The App performs on-device root detection, debugger detection, and cryptographic signature verification to block tampered builds.</li>
-    <li><strong>Retention:</strong> Local data stays on your device only until cleared or uninstalled. Cloud trip documents retain only the latest status and coordinates required for active safety functionality.</li>
+    <li><strong>Retention:</strong> Local data stays on your device only until cleared or uninstalled. Cloud trip documents retain only the latest status, relationship label for the active request, battery level, and coordinates required for active safety functionality.</li>
   </ul>
 
   <h2>6. Third-Party Service Providers</h2>
@@ -194,7 +203,7 @@
 
   <h2>7. Data Deletion &amp; User Rights (GDPR / CCPA / Global)</h2>
   <ul>
-    <li><strong>On-Device Deletion:</strong> Clear your saved SMS number or stop watching inside the App, or uninstall the App to permanently erase all locally encrypted data.</li>
+    <li><strong>On-Device Deletion:</strong> Clear your saved SMS number (which also clears its saved relationship label) or stop watching inside the App, or uninstall the App to permanently erase all locally encrypted data.</li>
     <li><strong>Server-Side Deletion Request:</strong> Because the App uses anonymous authentication with no email/account profile, you may email <a href="mailto:nirapodjatraofficial@gmail.com">nirapodjatraofficial@gmail.com</a> with your 8-digit Pair Code or Device UID to request deletion of any associated Firestore document.</li>
     <li><strong>Permission Withdrawal:</strong> You can revoke Location, SMS, or Notification permissions at any time in your Android device Settings.</li>
   </ul>
