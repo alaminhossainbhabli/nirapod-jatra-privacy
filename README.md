@@ -13,6 +13,7 @@
 | **File Size** | `2.67 MB` (Signed Release APK) |
 | **Compatibility** | Android 7.0+ (API 24+) |
 | **Direct Download (1-Click)** | [Download Nirapod-Jatra.apk (v3.1)](https://github.com/alaminhossainbhabli/nirapod-jatra-privacy/releases/download/v3.0/Nirapod-Jatra.apk) |
+| **Uptodown Store** | [Download on Uptodown (Verified)](https://nirapod-jatra.en.uptodown.com/android) |
 | **Mirror Download (Drive)** | [Download via Google Drive (v3.1)](https://drive.google.com/file/d/1YzRZ5ydbqzqo9aTxj4DaBa33xh8qjMeC/view?usp=drivesdk) |
 | **Download Portal** | [Official Download Website](https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html) |
 | **Video Guide (Bangla)** | [Watch Complete App Tutorial](https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html) |
@@ -39,6 +40,7 @@
 ## 🔗 Official Links & Support
 
 - **Download Page:** [https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html](https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/download.html)
+- **Uptodown Store Page:** [https://nirapod-jatra.en.uptodown.com/android](https://nirapod-jatra.en.uptodown.com/android)
 - **Video Guide (MP4):** [https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/Nirapod-Jatra.mp4](https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/Nirapod-Jatra.mp4)
 - **Privacy Policy & Terms of Use:** [https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/](https://alaminhossainbhabli.github.io/nirapod-jatra-privacy/)
 - **Developer Support:** [nirapodjatraofficial@gmail.com](mailto:nirapodjatraofficial@gmail.com)
